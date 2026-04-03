@@ -17,3 +17,8 @@ output "instance_public_id" {
   description = "IP publico da EC2"
   value       = aws_instance.bia-dev.public_ip
 }
+
+output "rds_endpoint" {
+  description = "Endpoint_do_RDS_da_bia"
+  value       = aws_db_instance.bia.endpoint
+}
