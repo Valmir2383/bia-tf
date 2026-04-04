@@ -21,3 +21,11 @@ import {
     to = aws_security_group.bia_alb
    
 }
+import {
+  to = aws_lb.bia_alb
+  id = "arn:aws:elasticloadbalancing:us-east-1:804826263064:loadbalancer/app/bia-alb/1173e4765cac8e6a"
+}
+import {
+  to = aws_lb_target_group.tg_bia
+  id = "arn:aws:elasticloadbalancing:us-east-1:804826263064:targetgroup/tg-bia/6a760ae498f776f4"
+}
