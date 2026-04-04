@@ -1,0 +1,24 @@
+output "instance_id" {
+  description = "ID da EC2"
+  value       = aws_instance.bia-dev.id
+}
+
+output "instance_type" {
+  description = "Tipo da EC2"
+  value       = aws_instance.bia-dev.instance_type
+}
+
+output "instance_security_groups" {
+  description = "SG da EC2"
+  value       = aws_instance.bia-dev.security_groups
+}
+
+output "instance_public_id" {
+  description = "IP publico da EC2"
+  value       = aws_instance.bia-dev.public_ip
+}
+
+output "rds_endpoint" {
+  description = "Endpoint_do_RDS_da_bia"
+  value       = aws_db_instance.bia.endpoint
+}
