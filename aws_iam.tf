@@ -33,27 +33,17 @@ resource "aws_iam_role_policy_attachment" "ecr_power" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
 }
 
-resource "aws_iam_role_policy_attachment" "ec2_full" {
+resource "aws_iam_role_policy_attachment" "ecs_ec2" {
   role       = aws_iam_role.role_acesso_ssm.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2FullAccess"
-}
-
-resource "aws_iam_role_policy_attachment" "ecs_full" {
-  role       = aws_iam_role.role_acesso_ssm.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonECS_FullAccess"
-}
-
-resource "aws_iam_role_policy_attachment" "rds_full" {
-  role       = aws_iam_role.role_acesso_ssm.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonRDSFullAccess"
-}
-
-resource "aws_iam_role_policy_attachment" "s3_full" {
-  role       = aws_iam_role.role_acesso_ssm.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonEC2ContainerServiceforEC2Role"
 }
 
 resource "aws_iam_role_policy_attachment" "ssm_core" {
   role       = aws_iam_role.role_acesso_ssm.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
+resource "aws_iam_role_policy_attachment" "s3_state" {
+  role       = aws_iam_role.role_acesso_ssm.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonS3FullAccess"
 }

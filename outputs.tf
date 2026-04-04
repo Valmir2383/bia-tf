@@ -22,3 +22,7 @@ output "rds_endpoint" {
   description = "Endpoint_do_RDS_da_bia"
   value       = aws_db_instance.bia.endpoint
 }
+output "rds_secret" {
+  description = "Secret_do_RDS_da_bia"
+  value       = aws_secretsmanager_secret.rds_password.arn
+}

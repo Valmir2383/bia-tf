@@ -22,7 +22,7 @@ import {
    
 }
 import {
-  to = aws_lb.bia_alb
+ to = aws_lb.bia_alb
   id = "arn:aws:elasticloadbalancing:us-east-1:804826263064:loadbalancer/app/bia-alb/1173e4765cac8e6a"
 }
 import {

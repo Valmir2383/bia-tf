@@ -7,7 +7,6 @@ resource "aws_db_instance" "bia" {
   allow_major_version_upgrade           = null
   apply_immediately                     = null
   auto_minor_version_upgrade            = true
-  availability_zone                     = "us-east-1a"
   backup_retention_period               = 0
   backup_target                         = "region"
   backup_window                         = "10:27-10:57"
@@ -16,7 +15,6 @@ resource "aws_db_instance" "bia" {
   custom_iam_instance_profile           = null
   customer_owned_ip_enabled             = false
   database_insights_mode                = "standard"
-  db_subnet_group_name                  = "default-vpc-0da3ec6e3d89b326d"
   dedicated_log_volume                  = false
   delete_automated_backups              = true
   deletion_protection                   = false
@@ -29,12 +27,11 @@ resource "aws_db_instance" "bia" {
   engine                                = "postgres"
   engine_lifecycle_support              = "open-source-rds-extended-support-disabled"
   engine_version                        = "17.6"
-  final_snapshot_identifier             = null
+  final_snapshot_identifier             = "bia-final-snapshot"
   iam_database_authentication_enabled   = false
   identifier                            = "bia"
   instance_class                        = "db.t3.micro"
   iops                                  = 0
-  kms_key_id                            = "arn:aws:kms:us-east-1:804826263064:key/68d045f6-083b-4fc8-9c45-d98cc4eb19de"
   license_model                         = "postgresql-license"
   maintenance_window                    = "fri:03:37-fri:04:07"
   manage_master_user_password           = null
@@ -44,7 +41,7 @@ resource "aws_db_instance" "bia" {
   network_type                          = "IPV4"
   option_group_name                     = "default:postgres-17"
   parameter_group_name                  = "default.postgres17"
-  password                              = null # sensitive
+  password                              = var.rds_password
   password_wo                           = null # sensitive
   password_wo_version                   = null
   performance_insights_enabled          = false
@@ -52,8 +49,8 @@ resource "aws_db_instance" "bia" {
   port                                  = 5432
   publicly_accessible                   = false
   replicate_source_db                   = null
-  skip_final_snapshot                   = true
-  storage_encrypted                     = true
+  skip_final_snapshot                   = false
+  storage_encrypted                     = false  # TODO: habilitar no próximo destroy/apply planejado
   storage_throughput                    = 0
   storage_type                          = "gp2"
   tags                                  = {}
@@ -61,4 +58,16 @@ resource "aws_db_instance" "bia" {
   upgrade_storage_config                = null
   username                              = "postgres"
   vpc_security_group_ids                = [aws_security_group.bia_db.id]
+
+  db_subnet_group_name = aws_db_subnet_group.bia.name
+  
+}
+
+resource "aws_db_subnet_group" "bia" {
+  name = "bia-subnet-group"
+  subnet_ids = [local.subnet_zone_a, local.subnet_zone_b]
+  tags = {
+    name = "bia-subnet-group"
+      
+  }
 }

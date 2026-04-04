@@ -3,7 +3,7 @@ resource "aws_lb" "bia_alb" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.bia_alb.id]
-  subnets            = [local.subnet_zone_a, local.subnet_zone_b, local.subnet_zone_c]
+  subnets            = [local.subnet_zone_a, local.subnet_zone_b]
 }
 
 resource "aws_lb_target_group" "tg_bia" {
