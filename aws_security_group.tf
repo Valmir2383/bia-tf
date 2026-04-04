@@ -30,7 +30,7 @@ resource "aws_security_group" "bia_web" {
   revoke_rules_on_delete = null
   tags                   = {}
   tags_all               = {}
-  vpc_id                 = "vpc-0da3ec6e3d89b326d"
+  vpc_id                 = local.vpc_id
 }
 
 # __generated__ by Terraform from "sg-0ba1f571c9ed659ca"
@@ -62,7 +62,7 @@ resource "aws_security_group" "bia_alb" {
   revoke_rules_on_delete = null
   tags                   = {}
   tags_all               = {}
-  vpc_id                 = "vpc-0da3ec6e3d89b326d"
+  vpc_id                 = local.vpc_id
 }
 
 # __generated__ by Terraform from "sg-07848c31bf5bbe813"
@@ -94,7 +94,7 @@ resource "aws_security_group" "bia_ec2" {
   revoke_rules_on_delete = null
   tags                   = {}
   tags_all               = {}
-  vpc_id                 = "vpc-0da3ec6e3d89b326d"
+  vpc_id                 = local.vpc_id
 }
 
 resource "aws_security_group" "bia_db" {
@@ -145,12 +145,12 @@ resource "aws_security_group" "bia_db" {
   revoke_rules_on_delete = null
   tags                   = {}
   tags_all               = {}
-  vpc_id                 = "vpc-0da3ec6e3d89b326d"
+  vpc_id                 = local.vpc_id
 }
 resource "aws_security_group" "bia_dev" {
   name        = "bia-dev"
   description = "acesso do bia-dev"
-  vpc_id      = "vpc-0da3ec6e3d89b326d"
+  vpc_id      = local.vpc_id
 
   ingress {
     description = "Liberado total"
