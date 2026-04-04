@@ -86,7 +86,7 @@ resource "aws_security_group" "bia_ec2" {
     ipv6_cidr_blocks = []
     prefix_list_ids  = []
     protocol         = "tcp"
-    security_groups  = ["aws_security_group.bia_alb.id"]
+    security_groups  = [aws_security_group.bia_alb.id]
     self             = false
     to_port          = 65535
   }]
@@ -117,7 +117,7 @@ resource "aws_security_group" "bia_db" {
     ipv6_cidr_blocks = []
     prefix_list_ids  = []
     protocol         = "tcp"
-    security_groups  = ["aws_security_group.bia_ec2.id"]
+    security_groups  = [aws_security_group.bia_ec2.id]
     self             = false
     to_port          = 5432
     }, {
@@ -127,7 +127,7 @@ resource "aws_security_group" "bia_db" {
     ipv6_cidr_blocks = []
     prefix_list_ids  = []
     protocol         = "tcp"
-    security_groups  = ["aws_security_group.bia_dev.id"]
+    security_groups  = [aws_security_group.bia_dev.id]
     self             = false
     to_port          = 5432
     }, {
@@ -137,7 +137,7 @@ resource "aws_security_group" "bia_db" {
     ipv6_cidr_blocks = []
     prefix_list_ids  = []
     protocol         = "tcp"
-    security_groups  = ["aws_security_group.bia_web.id"]
+    security_groups  = [aws_security_group.bia_web.id]
     self             = false
     to_port          = 5432
   }]
